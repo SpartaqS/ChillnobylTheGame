@@ -9,6 +9,10 @@ public class ChillControl : MonoBehaviour, IParameterControlPanel, IBeginDragHan
     [SerializeField] private float maxDragDistance = 4f;
     [SerializeField] private float minAngle = 0f;
     [SerializeField] private float maxAngle = -60f;
+    private Plane dragPlane;
+    private Vector2 previousMousePosition;
+    private float currentAngle;
+
     [SerializeField] private float leverBackLerpValue = 0.05f;
     [SerializeField] private float leverBackLerpMin = 0.01f;
     [SerializeField] private ReactorParameterType parameterType = ReactorParameterType.CoolantR;
@@ -17,9 +21,6 @@ public class ChillControl : MonoBehaviour, IParameterControlPanel, IBeginDragHan
     private Reactor reactor = null;
     private bool dragging;
 
-    private Vector3 localStartDragPos;
-
-    private Plane draggingPlane;
     private Camera mainCamera = null;
     [SerializeField] LocalAudioSourceManager localAudioSourceManager;
     public ReactorParameterType controlledParameterType => parameterType;
@@ -67,7 +68,6 @@ public class ChillControl : MonoBehaviour, IParameterControlPanel, IBeginDragHan
 
     private void Awake()
     {
-        draggingPlane = new Plane(-transform.forward, transform.position);
         mainCamera = Camera.main;
         reactor = FindFirstObjectByType<Reactor>();
     }
@@ -90,41 +90,77 @@ public class ChillControl : MonoBehaviour, IParameterControlPanel, IBeginDragHan
     }
 
     // ---------- Event methods
-
     public void OnBeginDrag(PointerEventData eventData)
     {
         dragging = true;
+        currentAngle = leverBase.localEulerAngles.x;
+        if (currentAngle > 180f)
+            currentAngle -= 360f;
 
-        Ray ray = mainCamera.ScreenPointToRay(eventData.position);
-
-        if (draggingPlane.Raycast(ray, out float enter))
-        {
-            Vector3 hitPoint = ray.GetPoint(enter);
-
-            Vector3 localHitPoint = leverRotationBase != null
-                ? leverRotationBase.InverseTransformPoint(hitPoint)
-                : hitPoint;
-
-            localStartDragPos = localHitPoint;
-        }
+        previousMousePosition = eventData.position;
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        Ray ray = mainCamera.ScreenPointToRay(eventData.position);
+        if (!dragging)
+            return;
 
-        if (draggingPlane.Raycast(ray, out float enter))
-        {
-            Vector3 hitPoint = ray.GetPoint(enter);
+        Vector3 axis = leverRotationBase.right;
 
-            Vector3 localHitPoint = leverRotationBase != null
-                ? leverRotationBase.InverseTransformPoint(hitPoint)
-                : hitPoint;
+        // Calculate dragging plane whose normal is the camera direction
+        dragPlane = new Plane(
+            mainCamera.transform.forward,
+            leverRotationBase.position
+        );
 
-            float lerpValue = (localStartDragPos.y - localHitPoint.y) / maxDragDistance;
-            float newAngle = Mathf.LerpAngle(minAngle, maxAngle, lerpValue);
-            leverBase.localRotation = Quaternion.Euler(newAngle, 0f, 0f);
-        }
+        // Recalcualte previous mouse position into the current dragging plane
+        Ray previousRay = mainCamera.ScreenPointToRay(previousMousePosition);
+        if (!dragPlane.Raycast(previousRay, out float previousDistance))
+            return;
+
+        Vector3 previousHit = previousRay.GetPoint(previousDistance);
+        Vector3 updatedPreviousDirection = Vector3.ProjectOnPlane(
+            previousHit - leverRotationBase.position,
+            axis
+        );
+        if (updatedPreviousDirection.sqrMagnitude < 0.0001f)
+            return;
+
+        updatedPreviousDirection.Normalize();
+
+        // Calculate current mouse position on the dragging plane
+        Ray currentRay = mainCamera.ScreenPointToRay(eventData.position);
+
+        if (!dragPlane.Raycast(currentRay, out float currentDistance))
+            return;
+
+        Vector3 currentHit = currentRay.GetPoint(currentDistance);
+        Vector3 currentMouseDirection = Vector3.ProjectOnPlane(
+            currentHit - leverRotationBase.position,
+            axis
+        );
+        if (currentMouseDirection.sqrMagnitude < 0.0001f)
+            return;
+
+        currentMouseDirection.Normalize();
+
+        // Calculate angle delta between OnDrag Events
+        float deltaAngle = Vector3.SignedAngle(
+            updatedPreviousDirection,
+            currentMouseDirection,
+            axis
+        );
+        // Set new angle
+        currentAngle = Mathf.Clamp(
+            currentAngle + deltaAngle,
+            minAngle,
+            maxAngle
+        );
+        Vector3 localEuler = leverBase.localEulerAngles;
+        localEuler.x = currentAngle;
+        leverBase.localEulerAngles = localEuler;
+        // Store current mouse position as previous mouse position (for next OnDrag event)
+        previousMousePosition = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
