@@ -53,13 +53,12 @@ public class ChillControl : MonoBehaviour, IParameterControlPanel, IBeginDragHan
                     localAudioSourceManager.PlayInLoop(SoundManager.Sound.ChillFaucet);
                     // play currentAngle/(minAngle + Mathf.Abs(minAngle))
 
+                    return Mathf.InverseLerp(minAngle + Mathf.Abs(minAngle), maxAngle + Mathf.Abs(minAngle), currentAngle) * coolantPerDistancePerState;
                 }
-                else
-                {
-                    //stop
-                    localAudioSourceManager.StopSound();
-                }
-                return currentAngle > minAngle + Mathf.Abs(minAngle) ? Mathf.InverseLerp(minAngle + Mathf.Abs(minAngle), maxAngle + Mathf.Abs(minAngle), currentAngle) * coolantPerDistancePerState : 0f;
+
+                //stop
+                localAudioSourceManager.StopSound();
+                return 0f;
             };
         }
     }
