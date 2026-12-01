@@ -2353,7 +2353,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce4bc31047b73714e9e7664cd0c1b77c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LossScreen
-  lossText: {fileID: 0}
 --- !u!114 &414235516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3620,7 +3619,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce4bc31047b73714e9e7664cd0c1b77c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LossScreen
-  lossText: {fileID: 102412444}
 --- !u!114 &661565977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9980,19 +9978,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2601075631570940719, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.354358
+      value: 0.28
       objectReference: {fileID: 0}
     - target: {fileID: 2601075631570940719, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.9106708
+      value: -4.44
       objectReference: {fileID: 0}
     - target: {fileID: 2601075631570940719, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.17342
+      value: 6.63
       objectReference: {fileID: 0}
     - target: {fileID: 2601075631570940719, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 2601075631570940719, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       propertyPath: m_LocalRotation.x
@@ -10000,7 +9998,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2601075631570940719, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 2601075631570940719, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       propertyPath: m_LocalRotation.z
@@ -10012,7 +10010,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2601075631570940719, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 2601075631570940719, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -10022,6 +10020,18 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1627248409816548425, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7736382302443196560, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1211291442168698297, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6344966121484075482, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1007148364113191574, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
