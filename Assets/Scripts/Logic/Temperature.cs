@@ -5,8 +5,6 @@ using UnityEngine.Events;
 
 public class Temperature : ReactorParameter
 {
-    readonly float minAllowedValue = 100f; // BALANCEPARAM
-    readonly float maxAllowedValue = 1000f; // BALANCEPARAM
     readonly float coolantRDeltaPer100DPerSecond = -1f;
     readonly float coolantGDeltaPer100DPerSecond = -1f;
     readonly float coolantBDeltaPer100DPerSecond = -1f;
@@ -17,8 +15,8 @@ public class Temperature : ReactorParameter
         coolantRDeltaPer100DPerSecond = coolantDeltaPer100DPerSecond.x;
         coolantGDeltaPer100DPerSecond = coolantDeltaPer100DPerSecond.y;
         coolantBDeltaPer100DPerSecond = coolantDeltaPer100DPerSecond.z;
-        minValue = 90f;
-        maxValue = 1100f;
+        minValue = 100f;
+        maxValue = 1000f;
 
         if (defaultDeltaFunc != null)
             this.defaultDeltaFunc = defaultDeltaFunc;
@@ -61,11 +59,11 @@ public class Temperature : ReactorParameter
 
     public override bool WasTooHigh()
     {
-        return value >= maxAllowedValue;
+        return value >= maxValue;
     }
 
     public override bool WasTooLow()
     {
-        return value <= minAllowedValue;
+        return value <= minValue;
     }
 }
