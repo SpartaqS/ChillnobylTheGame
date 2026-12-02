@@ -1,13 +1,13 @@
 using System;
 using UnityEngine;
 
-public class LossScreen : MonoBehaviour
+public class EndScreen : MonoBehaviour
 {
-    [SerializeField] TMPro.TMP_Text lossText;
+    [SerializeField] TMPro.TMP_Text endScreenDynamicText;
 
     public void SetText(string newLossReasonText)
     {
-        lossText.SetText(newLossReasonText);
+        endScreenDynamicText.SetText(newLossReasonText);
     }
 
     public void SetVisibility(bool visible)

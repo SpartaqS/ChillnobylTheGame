@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public class GameplayManager : MonoBehaviour
 {
-    [SerializeField] LossScreen lossScreen;
-    [SerializeField] LossScreen winScreen;
+    [SerializeField] EndScreen lossScreen;
+    [SerializeField] EndScreen winScreen;
     bool isGameOver = false;
     [SerializeField] Reactor reactor;
     [SerializeField] GameObject pressToStartScreen;
@@ -80,7 +80,9 @@ public class GameplayManager : MonoBehaviour
 
         Debug.LogWarning($"Debug msg: Victory by time (master engineer, you survived!)");
 
-        // not setting los screen as it is configured in the Inspector
+        // TODO set text to reflect actual score
+        string scoreText = "2142037 kWh";
+        winScreen.SetText(scoreText);
         winScreen.SetVisibility(true);
     }
 
