@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.Events;
 
-[RequireComponent(typeof(ReactorUptime))]
+[RequireComponent(typeof(ReactorUptime), typeof(ReactorPower))]
 public class Reactor : MonoBehaviour
 {
     [Header("Readonly - for debugging")]
@@ -18,6 +18,8 @@ public class Reactor : MonoBehaviour
     //OnFail <reason>
     ReactorUptime reactorUptime;
     public float GetCurrentTime() {  return reactorUptime.GetTime(); }
+    ReactorPower reactorPower;
+    public float GetCurrentPower() { return reactorPower.GetPower(); }
     [Header("Reactor parameters values - Game Designers/Balancers welcome")]
     [Header("Temperature")]
     [SerializeField] float temperatureStartValue = 300f;
@@ -80,6 +82,7 @@ public class Reactor : MonoBehaviour
     private void Awake()
     {
         reactorUptime = GetComponent<ReactorUptime>();
+        reactorPower = GetComponent<ReactorPower>();
         // Initialize all event connections
         gameplayManager = FindFirstObjectByType<GameplayManager>();
 
@@ -134,6 +137,7 @@ public class Reactor : MonoBehaviour
     void Update()
     {
         reactorUptime.AddTimeDelta(Time.deltaTime);
+        reactorPower.IncreasePower(GetParameter(ReactorParameterType.FuelRodInputPercent).Value);
         tickTimer += Time.deltaTime;
         if (tickTimer > tickPeroidInSeconds)
         {

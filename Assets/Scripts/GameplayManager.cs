@@ -80,8 +80,7 @@ public class GameplayManager : MonoBehaviour
 
         Debug.LogWarning($"Debug msg: Victory by time (master engineer, you survived!)");
 
-        // TODO set text to reflect actual score
-        string scoreText = "2142037 kWh";
+        string scoreText = $"{reactor.GetCurrentPower()} kWh";
         winScreen.SetText(scoreText);
         winScreen.SetVisibility(true);
     }

@@ -7603,6 +7603,7 @@ GameObject:
   - component: {fileID: 1647820823}
   - component: {fileID: 1647820824}
   - component: {fileID: 1647820825}
+  - component: {fileID: 1647820826}
   m_Layer: 0
   m_Name: Reactor
   m_TagString: Untagged
@@ -7677,9 +7678,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReactorUptime
   time: 0
-  victoryTime: 300
+  victoryTime: 120
   UptimeEvents:
-  - Time: 240
+  - Time: 90
     Event:
       m_PersistentCalls:
         m_Calls:
@@ -7696,6 +7697,20 @@ MonoBehaviour:
             m_BoolArgument: 0
           m_CallState: 2
   AlreadyExecutedUptimeEvents: []
+--- !u!114 &1647820826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1647820822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3298d240d4c4e4187658ea222e6f1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReactorPower
+  powerPerFuelRodPerSecond: 0.1
+  powerGenerated: 0
 --- !u!1001 &1671734647
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10017,7 +10032,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7697227561721780640, guid: 0dfbfdaa9ac511147ad446b2d614b41b, type: 3}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:

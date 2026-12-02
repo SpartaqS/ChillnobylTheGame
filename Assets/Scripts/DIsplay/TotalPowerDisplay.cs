@@ -9,6 +9,8 @@ public class TotalPowerDisplay : MonoBehaviour
     [SerializeField] private List<PowerDisplayDigit> digits;
     [SerializeField] private int digitCount = 0;
     [SerializeField] private char emptyDigitChar = '0';
+    private Reactor reactor;
+
 
     private void OnValidate()
     {
@@ -20,7 +22,13 @@ public class TotalPowerDisplay : MonoBehaviour
     }
     private void Awake()
     {
-        ShowString("123");
+        reactor = FindFirstObjectByType<Reactor>();
+    }
+
+    private void Update()
+    {
+        float currentPower = reactor.GetCurrentPower();
+        ShowString(currentPower.ToString("0"));
     }
     
     public void ShowString(string text)

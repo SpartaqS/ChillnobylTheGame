@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2601075631570940719}
   - component: {fileID: 237221507411413879}
-  - component: {fileID: 4142760075719177018}
   m_Layer: 0
   m_Name: TotalPower Display
   m_TagString: Untagged
@@ -55,20 +54,6 @@ MonoBehaviour:
   - {fileID: 924325679537571951}
   digitCount: 5
   emptyDigitChar: 48
---- !u!114 &4142760075719177018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 568406437192952752}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16c4b985b73281948802930d62c32e05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DebugPowerDisplaySetValue
-  totalPowerDisplay: {fileID: 237221507411413879}
-  totalPowerDisplayString: 333
 --- !u!1 &2777465899419468450
 GameObject:
   m_ObjectHideFlags: 0
