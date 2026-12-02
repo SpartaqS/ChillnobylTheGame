@@ -6,7 +6,7 @@ using Unity.VisualScripting;
 public class TotalPowerDisplay : MonoBehaviour
 {
     [Header("List of TMP_Text objects to display digits (1 object per digit)")]
-    [SerializeField] private List<TMP_Text> digits;
+    [SerializeField] private List<PowerDisplayDigit> digits;
     [SerializeField] private int digitCount = 0;
     [SerializeField] private char emptyDigitChar = '0';
 
@@ -28,14 +28,14 @@ public class TotalPowerDisplay : MonoBehaviour
         int index = 0;
         while(index < text.Length && index < digitCount)
         {
-            digits[index].text = text[text.Length - index - 1].ToString();
+            digits[index].SetValue(text[text.Length - index - 1].ToString());
             index++;
         }
         if (index < digitCount)
         {
             for (int i = index; i < digitCount; i++)
             {
-                digits[i].text = emptyDigitChar.ToString();
+                digits[i].SetValue(emptyDigitChar.ToString());
             }
 
             // fill remaining with '0'
